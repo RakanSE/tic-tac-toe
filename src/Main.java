@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.Random;
 public class Main {
     public static void main(String[] args) {
 
@@ -15,6 +16,8 @@ public class Main {
         }
         printBoard(board);
         playerMove(board, in);
+        printBoard(board);
+        computerMove(board);
         printBoard(board);
 
     }
@@ -54,6 +57,26 @@ public class Main {
             }
             else {
                 board[row][col] ='X';
+                break;
+            }
+        }
+    }
+
+    public static void computerMove(char board[][]){
+
+        Random rand = new Random();
+
+        while (true){
+
+            int pos = rand.nextInt(9) + 1;
+
+            int row = (pos - 1) / 3;
+            int col = (pos - 1) % 3;
+
+            if (board[row][col] != 'X' && board[row][col] != 'O'){
+                board[row][col] = 'O';
+
+                System.out.println("computer chose: " + pos);
                 break;
             }
         }
