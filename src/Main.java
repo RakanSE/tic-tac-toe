@@ -1,5 +1,8 @@
+import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
+
+        Scanner in = new Scanner(System.in);
 
         char board [] [] = new char[3][3];
         char num = '1';
@@ -10,6 +13,8 @@ public class Main {
                 num++;
             }
         }
+        printBoard(board);
+        playerMove(board, in);
         printBoard(board);
 
     }
@@ -26,6 +31,30 @@ public class Main {
             System.out.println();
             if (i < 2){
                 System.out.println("---+---+---");
+            }
+        }
+    }
+
+    public static void playerMove(char board[][], Scanner in){
+
+        while (true){
+            System.out.print("Enter position (1-9): ");
+            int pos = in.nextInt();
+
+            if (pos < 1 || pos > 9){
+                System.out.println("Invalid position! Chose from 1 to 9");
+                continue;
+            }
+
+            int row = (pos - 1) / 3;
+            int col = (pos - 1) % 3;
+
+            if (board[row][col] == 'X' || board[row][col] == 'O'){
+                System.out.println("This position is taken! Try again");
+            }
+            else {
+                board[row][col] ='X';
+                break;
             }
         }
     }
